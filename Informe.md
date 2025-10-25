@@ -81,7 +81,7 @@ Abrir el programa DataGrip, DBeaver o TablePlus y conectarse al contenedor media
 * Host: localhost
 * Puerto: 5432
 * Usuario: postgres
-* Contraseña: 12345
+* Contraseña: 1234
 
 <p align="left">
   <img src="images/figura3.png" alt="Figura 1-3. Conexión al contenedor PostgreSQL" width="800px">
@@ -102,7 +102,7 @@ CREATE TABLE customer (
 );
 
 INSERT INTO customer (fullname, status)
-VALUES ('Juan Pérez', 'Activo');
+VALUES ('ebgarcia', 'inactive');
 ```
 
 <p align="left">
@@ -150,7 +150,7 @@ docker volume create pgdata
 Ejecutamos un contenedor nuevo llamado `server_db2`, asociándolo al volumen:
 
 ```bash
-docker run -d --name server_db2 -e POSTGRES_PASSWORD=12345 -v pgdata:/var/lib/postgresql/data postgres
+docker run -d --name server_db2 -e POSTGRES_PASSWORD=1234 -v pgdata:/var/lib/postgresql/data postgres
 ```
 
 <p align="left">
@@ -172,7 +172,7 @@ CREATE TABLE customer (
 );
 
 INSERT INTO customer (fullname, status)
-VALUES ('Ana Gómez', 'Activo');
+VALUES ('yop', 'pending');
 ```
 
 <p align="left">
@@ -193,7 +193,7 @@ docker rm server_db2
 Volvemos a crear el contenedor, reutilizando el volumen `pgdata`:
 
 ```bash
-docker run -d --name server_db2 -e POSTGRES_PASSWORD=12345 -v pgdata:/var/lib/postgresql/data postgres
+docker run -d --name server_db2 -e POSTGRES_PASSWORD=1234 -v pgdata:/var/lib/postgresql/data postgres
 ```
 
 #### **Paso 5: Verificación final**
